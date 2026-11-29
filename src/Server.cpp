@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   MiniServer.cpp                                     :+:      :+:    :+:   */
+/*   Server.cpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:20:51 by lauragm           #+#    #+#             */
-/*   Updated: 2026/11/26 21:28:20 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/11/29 17:52:57 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "MiniServer.hpp"
+#include "Server.hpp"
 #include <csignal>
 
 volatile sig_atomic_t g_running = 1;
@@ -19,9 +19,9 @@ void handleSignal(int)
 {
 	g_running = 0;
 }
-MiniServer::MiniServer(int pt, const std::string &pass): port(pt), password(pass), serverFd(-1){}
+Server::Server(int pt, const std::string &pass): port(pt), password(pass), serverFd(-1){}
 
-MiniServer::~MiniServer()
+Server::~Server()
 {
 	size_t i = 0;
 	while(i < pollFds.size())
@@ -33,7 +33,7 @@ MiniServer::~MiniServer()
 	clients.clear();
 }
 
-void MiniServer::initServer()
+void Server::initServer()
 {
 	serverFd = socket(AF_INET, SOCK_STREAM, 0); //crea el socket de escucha (fd)
 	//AF_INET hace referencia al protocolo IPv4, SOCK_STREAM hace referencia al protocolo TCP
@@ -70,7 +70,7 @@ void MiniServer::initServer()
 	pollFds.push_back(serverPoll); //con poll empieza el "motor" del servidor, aqui realizas una copia de la estructura al vector
 }
 
-void MiniServer::runServer()
+void Server::runServer()
 {
 	while(g_running)
 	{
@@ -109,7 +109,7 @@ void MiniServer::runServer()
 	}
 }
 
-void MiniServer::acceptClient() //creamos el socket de cliente con accept()
+void Server::acceptClient() //creamos el socket de cliente con accept()
 {
 	std::cout << "Handling new connection..." << std::endl;
 	
@@ -135,7 +135,7 @@ void MiniServer::acceptClient() //creamos el socket de cliente con accept()
 	std::cout << "New client connected: fd " << clientFd << std::endl;
 }
 
-bool MiniServer::readClient(size_t index)
+bool Server::readClient(size_t index)
 {
 	std::cout << "Handling data from client..." << std::endl;
 	char buffer[512];
@@ -153,13 +153,13 @@ bool MiniServer::readClient(size_t index)
 	std::string line;
 	while(client.extractLine(line))
 	{
-		//std::cout << "Received from fd " << fd << ": [" << line << "]" << std::endl;
+		std::cout << "Received from fd " << fd << ": [" << line << "]" << std::endl;
 		sendTo(fd, line + "\r\n");
 	}
 	return(false);
 }
 
-void MiniServer::sendTo(int fd, const std::string &msg)  //envia el mensaje al buffer de salida y espera a POLLOUT
+void Server::sendTo(int fd, const std::string &msg)  //envia el mensaje al buffer de salida y espera a POLLOUT
 {
 	clients[fd].appendToOutput(msg);
 	
@@ -175,13 +175,13 @@ void MiniServer::sendTo(int fd, const std::string &msg)  //envia el mensaje al b
 	}
 }
 
-bool MiniServer::writeClient(size_t index)
+bool Server::writeClient(size_t index)
 {
 	int fd = pollFds[index].fd;
 	Client &client = clients[fd];
 	
 	const std::string &out = client.getOutputBuffer();
-	ssize_t sent = send(fd, out.c_str(), out.size(), 0);
+	ssize_t sent = send(fd, out.c_str(), out.size(), 0); //out. es un puntero a los bytes a enviar
 	if(sent <= 0) //si falla, eliminamos y devuelve true para que pare el bucle
 	{
 		removeClient(index);
@@ -194,7 +194,7 @@ bool MiniServer::writeClient(size_t index)
 	return(false); //el cliente sigue activo
 }
 
-void MiniServer::removeClient(size_t index)
+void Server::removeClient(size_t index)
 {
 	int fd = pollFds[index].fd;
 	std::cout << "Client fd " << fd << " disconnected" << std::endl;

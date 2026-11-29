@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 20:04:21 by lauragm           #+#    #+#             */
-/*   Updated: 2026/11/24 20:53:43 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/11/29 17:53:23 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include <cctype>
 #include <cstdlib>
 #include <stdexcept>
-#include "MiniServer.hpp"
+#include "Server.hpp"
 
 int parse_arguments(std::string port, std::string password)
 {	
@@ -57,7 +57,7 @@ int main(int argc, char **argv)
 		signal(SIGQUIT, handleSignal); //Ctrl+"\"" 
 		signal(SIGPIPE, SIG_IGN);  //asi send() a un cliente cerrado no mata el programa entero
 		
-		MiniServer server(port, argv[2]);
+		Server server(port, argv[2]);
 		server.initServer();
 		server.runServer();
 		//las excepciones mejor solo para el parseo y errores fatales, no para el servidor completo
