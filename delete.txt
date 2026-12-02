@@ -48,6 +48,22 @@ USER laura 0 * :Laura Gómez
 JOIN #canal
 PRIVMSG #canal :hola a todos
 
+Ejemplos:
+
+Línea								Comando	Parámetros
+PASS clave							PASS	["clave"]
+NICK laura							NICK	["laura"]
+USER laura 0 * :Laura Gómez			USER	["laura", "0", "*", "Laura Gómez"]
+PRIVMSG #canal :hola a todos		PRIVMSG	["#canal", "hola a todos"]
+JOIN #a,#b							JOIN	["#a,#b"]
+
+Las reglas
+Los parámetros se separan por espacios.
+Si un parámetro empieza por :, es el último y contiene todo el resto de la línea, espacios incluidos (sin el :).
+El comando se pasa a mayúsculas (join y JOIN son lo mismo).
+Un prefijo (:nick!user@host) puede venir al principio. Los clientes normalmente no lo envían al servidor, así que basta con ignorarlo si aparece.
+Hay que tolerar espacios múltiples y líneas vacías (se ignoran).
+
 Y el servidor responde con líneas parecidas, muchas con un número (001, 433, 461...)
 
 Algunos Recursos:

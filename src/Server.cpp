@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:20:51 by lauragm           #+#    #+#             */
-/*   Updated: 2026/11/29 17:52:57 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/02 13:33:45 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -202,6 +202,4 @@ void Server::removeClient(size_t index)
 	clients.erase(fd); //sincronizamos el mapa también
 	pollFds.erase(pollFds.begin() + index);
 }
-
 //Como el protocolo de IRC necesita líneas completas terminadas en \n o \r, debemos de crear un buffer por cliente
-

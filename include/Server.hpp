@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:20:59 by lauragm           #+#    #+#             */
-/*   Updated: 2026/11/29 18:06:17 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/02 13:33:27 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,9 +41,6 @@ class Server{
 		std::vector<struct pollfd>	pollFds;
 		std::map<int, Client> clients;
 
-		std::string                prefix; //parser
-		std::string                command;
-		std::vector<std::string>   params;
 
 	public:
 		Server(int pt, const std::string &pass);
@@ -56,9 +53,13 @@ class Server{
 		void sendTo(int fd, const std::string &msg);
 		bool writeClient(size_t index);
 		void removeClient(size_t index);
+};
 
-		std::string parseMessage(const std::string &line); //para controlar el parser de cmds
-
+struct Message
+{
+	std::string	prefix; //parser
+	std::stringm command;
+	std::vector<std::string> params;
 };
 
 #endif
