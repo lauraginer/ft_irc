@@ -6,33 +6,34 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:34:32 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/02 23:47:46 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/08 20:47:17 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Message.hpp"
+#include <cctype>
 
-Message &initMessage()
-{
-	struct Message init_msg;
-	init_msg.prefix = "0";
-	init_msg.command = "0";
-	init_msg.params = "0";
-	
-	return(init_msg);
-}
-Message parseMessage(const std::string &line, struct Message &msg)
+Message parseMessage(const std::string &line)
 {
 	if(line.empty())
 		return(msg);
 
+	//comando
 	size_t start = line.find_first_not_of(" \t\r\n");
 	if(start == std::string::npos)
-    return msg;
-
-	size_t end = line.find_first_of(" \t\r\n", start);
+    	return(msg);
+	size_t end = line.find(" \t\r\n", start);
+	if(end == std::string::npos)
+		end = line.size();
 	msg.command = line.substr(start, end - start);
-	//convertir a mayuscula 
+	size_t i = 0;
+	while(i < msg.command.size())
+	{
+		msg.command[i] = std::toupper(static_cast<unsigned char>(msg.command[i])); //convertir a mayuscula 
+		i++;
+	}
+	start = end;
+	
 	return(msg);
 }
 
