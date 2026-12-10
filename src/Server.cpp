@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:20:51 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/02 13:33:45 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/10 21:28:25 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -149,12 +149,13 @@ bool Server::readClient(size_t index)
 	}
 	Client &client = clients[fd]; //el & es para modificar el cliente del mapa, no una copia
 	client.appendToInput(buffer, bytes);
-	
+	Message msg;
 	std::string line;
 	while(client.extractLine(line))
 	{
 		std::cout << "Received from fd " << fd << ": [" << line << "]" << std::endl;
 		sendTo(fd, line + "\r\n");
+		msg = parseMessage(line);
 	}
 	return(false);
 }
