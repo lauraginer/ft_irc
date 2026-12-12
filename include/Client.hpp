@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 18:24:12 by lauragm           #+#    #+#             */
-/*   Updated: 2026/11/26 20:56:19 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/12 22:42:47 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,12 @@ class Client{
 		int fd;
 		std::string inputBuffer;
 		std::string outputBuffer; //el buffer de salida que utilizaremos en send()
+
+		std::string nick;
+		std::string username;
+		std::string realname;
+		bool passOk; //ha enviado el PASS bien
+		bool registered; //ha completado PASS NICK y USER
 		
 	public:
 		Client();
@@ -27,6 +33,16 @@ class Client{
 		~Client();
 
 		int getFd() const;
+		bool getRegistered() const;
+		std::string getNick() const;
+		std::string getUsername() const;
+		std::string getRealname() const;
+		
+		void setPass(bool flag);
+		void setRegistered(bool flag);
+		void setNick(std::string name);
+		void setUsername(std::string name);
+		void setRealname(std::string name);
 		void appendToInput(const char *data, size_t len); 
 		bool extractLine(std::string &line);
 		void appendToOutput(const std::string &msg);

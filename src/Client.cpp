@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 18:24:08 by lauragm           #+#    #+#             */
-/*   Updated: 2026/11/26 20:51:57 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/12 22:43:14 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,47 @@ Client::~Client(){}
 int Client::getFd() const
 {
 	return(fd);
+}
+bool Client::getRegistered() const
+{
+	return(registered);
+}
+std::string  Client::getNick() const
+{
+	return(nick);
+}
+std::string  Client::getUsername() const
+{
+	return(username);
+}
+std::string  Client::getRealname() const
+{
+	return(realname);
+}
+void Client::setPass(bool flag)
+{
+	passOk = flag;
+	return;
+}
+void Client::setRegistered(bool flag)
+{
+	registered = flag;
+	return;
+}
+void Client::setNick(std::string name)
+{
+	nick = name;
+	return;
+}
+void Client::setUsername(std::string name)
+{
+	username = name;
+	return;
+}
+void Client::setRealname(std::string name)
+{
+	realname = name;
+	return;
 }
 void Client::appendToInput(const char *data, size_t len) 
 {

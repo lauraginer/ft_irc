@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:34:32 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/10 21:40:25 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/12 21:37:40 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,18 +63,13 @@ Message parseMessage(const std::string &line)
 		start = end;
 	} 
 	//para comprobar si el parser funciona
-	std::cout << "prefix: " << msg.prefix << std::endl;
+	/*std::cout << "prefix: " << msg.prefix << std::endl;
 	std::cout << "command: " << msg.command << std::endl;
 	size_t e = 0;
 	while(e < msg.params.size())
 	{
 		std::cout << "params: " << msg.params[e] << std::endl;
 		e++;
-	}
+	}*/
 	return(msg);
 }
-
-/*Si la línea está vacía, devuelve un Message con command vacío.
-Si empieza por :, lee hasta el primer espacio y guárdalo como prefijo; avanza.
-Salta los espacios y lee hasta el siguiente espacio: es el comando. Pásalo a mayúsculas (std::toupper con static_cast<unsigned char>).
-Repite: salta espacios; si el siguiente carácter es :, el resto de la línea (sin el :) es el último parámetro y terminas; si no, lee hasta el siguiente espacio y se añade a params.*/
