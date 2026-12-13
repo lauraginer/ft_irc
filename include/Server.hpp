@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:20:59 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/12 21:27:02 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/13 18:46:19 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ class Server{
 		bool writeClient(size_t index);
 		void removeClient(size_t index);
 		void handleMessage(const Message &msg, Client &client);
-
+		void sendRPL(Client &client, const std::string &code, const std::string &text);
 		//CMDS
 		void handlePass(const Message &msg, Client &client);
 		void handleNick(const Message &msg, Client &client);

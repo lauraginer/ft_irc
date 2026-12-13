@@ -6,7 +6,7 @@
 #    By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/02 20:36:28 by lauragm           #+#    #+#              #
-#    Updated: 2026/11/11 19:31:17 by lauragm          ###   ########.fr        #
+#    Updated: 2026/12/13 18:33:04 by lauragm          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,7 +19,7 @@ CPPFLAGS := -Wall -Wextra -Werror -std=c++98 -g
 INCLUDES := -Iinclude
 OBJS_DIR := build
 
-SRCS := $(wildcard src/*.cpp src/commands/*.cpp) #temporal
+SRCS := $(wildcard src/*.cpp src/cmds/*.cpp) #temporal
 OBJS := $(SRCS:%.cpp=$(OBJS_DIR)/%.o)
 DEPS := $(OBJS:.o=.d)
 

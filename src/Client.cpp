@@ -6,15 +6,15 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 18:24:08 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/12 22:43:14 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/13 20:29:35 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Client.hpp"
 
-Client::Client(): fd(-1){} //necesario para la creacion del std::map
+Client::Client(): fd(-1), passOk(false), registered(false){} //necesario para la creacion del std::map
 
-Client::Client(int fd): fd(fd){}
+Client::Client(int fd): fd(fd),passOk(false), registered(false){}
 
 Client::~Client(){}
 

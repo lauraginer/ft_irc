@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:20:51 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/12 22:43:40 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/13 19:41:56 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -154,7 +154,7 @@ bool Server::readClient(size_t index)
 	while(client.extractLine(line))
 	{
 		std::cout << "Received from fd " << fd << ": [" << line << "]" << std::endl;
-		sendTo(fd, line + "\r\n");
+		//sendTo(fd, line + "\r\n");
 		msg = parseMessage(line);
 		handleMessage(msg, client);
 	}
@@ -204,7 +204,7 @@ void Server::removeClient(size_t index)
 	clients.erase(fd); //sincronizamos el mapa también
 	pollFds.erase(pollFds.begin() + index);
 }
-//Como el protocolo de IRC necesita líneas completas terminadas en \n o \r, debemos de crear un buffer por cliente
+
 void Server::handleMessage(const Message &msg, Client &client)
 {
 	if(msg.command == "PASS")
@@ -215,53 +215,10 @@ void Server::handleMessage(const Message &msg, Client &client)
 		handleUser(msg, client);
 }
 
-void Server::handlePass(const Message &msg, Client &client)
+void Server::sendRPL(Client &client, const std::string &code, const std::string &text)
 {
-	if(!msg.params.empty())
-	{
-		std::cout << "PASS :Not enough parameters" << std::endl;
-		return;
-	}
-	if(password == msg.params[0] && msg.params.size() == 1)
-	{
-		client.setPass(true);
-		std::cout << "Client" << client.getFd() << "authenticated successfully" << std::endl;
-		return;
-	}
-	else
-	{
-		std::cout << "Client" << client.getFd() << "could not authenticate" << std::endl;
-		client.setPass(false);
-		return;
-	}
-}
-
-void Server::handleNick(const Message &msg, Client &client)
-{
-	if(!msg.params.empty())
-	{
-		client.setNick(msg.params[0]);
-		std::cout << "Client "<< client.getFd() << "has nick: " << client.getNick() << std::endl;
-	}
-	std::cout << "Client" << client.getFd() << "failed to get a nick" << std::endl;
-	return;
-}
-
-void Server::handleUser(const Message &msg, Client &client)
-{
-	if(msg.params.size() < 4)
-	{
-		std::cout << "USER :Not enough parameters" << std::endl;
-		client.setRegistered(false);
-	}
-	client.setUsername(msg.params[0]);
-	client.setRealname(msg.params[3]);
-	client.setRegistered(true);
-	
-	if(client.getRegistered() == false)
-	{
-		std::cout << "USER :You may not reregister" << std::endl;
-		return;
-	}
-	return;
+	std::string target = client.getNick();
+	if(target.empty())
+		target = "*";
+	sendTo(client.getFd(), ":ircserv " + code + " " + target + " " + text + "\r\n");
 }
