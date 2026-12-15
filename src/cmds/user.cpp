@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 18:20:51 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/13 18:25:14 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/15 21:17:05 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void Server::handleUser(const Message &msg, Client &client)
 	client.setRealname(msg.params[3]);
 	client.setRegistered(true);
 	
-	if(client.getRegistered() == false)
+	if(!client.getRegistered())
 	{
 		std::cout << "USER :You may not reregister" << std::endl;
 		return;
