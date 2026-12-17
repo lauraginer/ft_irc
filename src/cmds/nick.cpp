@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 18:20:51 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/15 21:09:56 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/17 20:47:28 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,5 +72,6 @@ void Server::handleNick(const Message &msg, Client &client)
 		++it;
 	}
 	client.setNick(msg.params[0]);
+	tryRegister(client); //por si se usa USER antes que NICK
 	std::cout << "Client "<< client.getFd() << " has nick: " << client.getNick() << std::endl;
 }

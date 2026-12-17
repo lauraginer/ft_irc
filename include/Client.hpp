@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 18:24:12 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/12 22:42:47 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/17 20:35:32 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ class Client{
 
 		int getFd() const;
 		bool getRegistered() const;
+		bool getPassOk() const;
 		std::string getNick() const;
 		std::string getUsername() const;
 		std::string getRealname() const;

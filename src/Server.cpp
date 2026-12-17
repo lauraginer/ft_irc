@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:20:51 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/13 19:41:56 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/17 21:53:33 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -149,13 +149,13 @@ bool Server::readClient(size_t index)
 	}
 	Client &client = clients[fd]; //el & es para modificar el cliente del mapa, no una copia
 	client.appendToInput(buffer, bytes);
-	Message msg;
 	std::string line;
 	while(client.extractLine(line))
 	{
 		std::cout << "Received from fd " << fd << ": [" << line << "]" << std::endl;
-		//sendTo(fd, line + "\r\n");
-		msg = parseMessage(line);
+		Message msg = parseMessage(line);
+		if(msg.command.empty())
+			continue;
 		handleMessage(msg, client);
 	}
 	return(false);
@@ -206,13 +206,24 @@ void Server::removeClient(size_t index)
 }
 
 void Server::handleMessage(const Message &msg, Client &client)
-{
-	if(msg.command == "PASS")
+{	
+	if(!client.getRegistered() && msg.command != "PASS" && msg.command != "NICK" && msg.command != "USER")
+	{
+		sendRPL(client, "451", ":You have not registered");
+    	return;
+	}
+	else if(msg.command == "PASS")
 		handlePass(msg, client);
 	else if(msg.command == "NICK")
 		handleNick(msg, client);
 	else if(msg.command == "USER")
 		handleUser(msg, client);
+	else
+	{
+		sendRPL(client, "421", msg.command + " :Unknown command");
+    	return;
+	}
+
 }
 
 void Server::sendRPL(Client &client, const std::string &code, const std::string &text)

@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:20:59 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/13 18:46:19 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/17 20:42:14 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,8 @@ class Server{
 		void handlePass(const Message &msg, Client &client);
 		void handleNick(const Message &msg, Client &client);
 		void handleUser(const Message &msg, Client &client);
+		void tryRegister(Client &client);
+
 };
 
 #endif

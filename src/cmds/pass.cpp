@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 18:20:51 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/13 20:39:40 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/17 21:00:45 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,4 +32,5 @@ void Server::handlePass(const Message &msg, Client &client)
 		return;
 	}
 	client.setPass(true);
+	tryRegister(client); //por si se usa USER antes que PASS
 }
