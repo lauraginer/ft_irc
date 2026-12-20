@@ -1,0 +1,56 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   Channel.cpp                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/20 18:46:07 by lauragm           #+#    #+#             */
+/*   Updated: 2026/12/20 20:44:45 by lauragm          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "Channel.hpp"
+
+Channel::Channel(){}
+
+Channel::Channel(const std::string &nme): name(nme){}
+
+Channel::Channel(const Channel &other): name(other.name), members(other.members), operators(other.operators){}
+
+Channel &Channel::operator=(const Channel &other)
+{
+	if (this != &other)
+	{
+		name = other.name;
+		members = other.members;
+		operators = other.operators;
+	}
+	return(*this);
+}
+Channel::~Channel(){}
+
+const std::string Channel::&getName() const
+{
+	return(name);
+}
+const std::set<int> Channel::&getMembers() const
+{
+	return(members);
+}
+void Server::addMember(int fd)
+{
+	members.insert(fd);
+}
+void Server::removeMember(int fd)
+{
+	members.erase(fd);
+}
+bool Server::isMember(int fd) const
+{
+	return(members.count(fd) > 0);
+}
+void Server::addOperator(int fd)
+{
+	operators.insert(fd);
+}

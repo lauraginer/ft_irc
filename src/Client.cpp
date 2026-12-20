@@ -6,15 +6,41 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 18:24:08 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/17 20:36:11 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/20 19:27:10 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Client.hpp"
 
-Client::Client(): fd(-1), passOk(false), registered(false){} //necesario para la creacion del std::map
+Client::Client(): fd(-1), passOk(false), registered(false){}
 
 Client::Client(int fd): fd(fd),passOk(false), registered(false){}
+
+Client::Client(const Client &other):
+	fd(other.fd),
+	inputBuffer(other.inputBuffer),
+	outputBuffer(other.outputBuffer),
+	nick(other.nick),
+	username(other.username),
+	realname(other.realname),
+	passOk(other.passOk),
+	registered(other.registered){}
+
+Client &Client::operator=(const Client &other)
+{
+	if (this != &other)
+	{
+		fd = other.fd;
+		inputBuffer = other.inputBuffer;
+		outputBuffer = other.outputBuffer;
+		nick = other.nick;
+		username = other.username;
+		realname = other.realname;
+		passOk = other.passOk;
+		registered = other.registered;
+	}
+	return(*this);
+}
 
 Client::~Client(){}
 
@@ -30,15 +56,15 @@ bool Client::getPassOk() const
 {
 	return(passOk);
 }
-std::string  Client::getNick() const
+std::string  Client::&getNick() const
 {
 	return(nick);
 }
-std::string  Client::getUsername() const
+std::string  Client::&getUsername() const
 {
 	return(username);
 }
-std::string  Client::getRealname() const
+std::string  Client::&getRealname() const
 {
 	return(realname);
 }
@@ -52,17 +78,17 @@ void Client::setRegistered(bool flag)
 	registered = flag;
 	return;
 }
-void Client::setNick(std::string name)
+void Client::setNick(const std::string name)
 {
 	nick = name;
 	return;
 }
-void Client::setUsername(std::string name)
+void Client::setUsername(const std::string name)
 {
 	username = name;
 	return;
 }
-void Client::setRealname(std::string name)
+void Client::setRealname(const std::string name)
 {
 	realname = name;
 	return;

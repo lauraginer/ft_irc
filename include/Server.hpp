@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:20:59 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/17 20:42:14 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/20 20:47:31 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@
 
 #include "Client.hpp"
 #include "Message.hpp"
+#include "Channel.hpp"
 
 extern volatile sig_atomic_t g_running;
 void handleSignal(int);
@@ -41,6 +42,7 @@ class Server{
 		sockaddr_in serverAddress; //dirección del socket, IPv4 + port
 		std::vector<struct pollfd>	pollFds;
 		std::map<int, Client> clients;
+		std::map<std::string, Channel> channels;
 
 
 	public:
@@ -61,6 +63,7 @@ class Server{
 		void handleNick(const Message &msg, Client &client);
 		void handleUser(const Message &msg, Client &client);
 		void tryRegister(Client &client);
+		void handleJoin(const Message &msg, Client &client);
 
 };
 

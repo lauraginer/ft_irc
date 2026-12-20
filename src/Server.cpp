@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:20:51 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/17 21:53:33 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/20 20:47:24 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -207,7 +207,7 @@ void Server::removeClient(size_t index)
 
 void Server::handleMessage(const Message &msg, Client &client)
 {	
-	if(!client.getRegistered() && msg.command != "PASS" && msg.command != "NICK" && msg.command != "USER")
+	if(!client.getRegistered() && msg.command != "PASS" && msg.command != "NICK" && msg.command != "USER") //puede salir error por el CAP LS O PING
 	{
 		sendRPL(client, "451", ":You have not registered");
     	return;
@@ -218,6 +218,8 @@ void Server::handleMessage(const Message &msg, Client &client)
 		handleNick(msg, client);
 	else if(msg.command == "USER")
 		handleUser(msg, client);
+	else if(msg.command == "JOIN")
+		handleJoin(msg, client);
 	else
 	{
 		sendRPL(client, "421", msg.command + " :Unknown command");

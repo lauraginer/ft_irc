@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 18:24:12 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/17 20:35:32 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/20 19:25:17 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,20 +30,22 @@ class Client{
 	public:
 		Client();
 		Client(int fd);
+		Client(const Client &other);
+		Client &operator=(const Client &other);
 		~Client();
 
 		int getFd() const;
 		bool getRegistered() const;
 		bool getPassOk() const;
-		std::string getNick() const;
-		std::string getUsername() const;
-		std::string getRealname() const;
+		std::string &getNick() const;
+		std::string &getUsername() const;
+		std::string &getRealname() const;
 		
 		void setPass(bool flag);
 		void setRegistered(bool flag);
-		void setNick(std::string name);
-		void setUsername(std::string name);
-		void setRealname(std::string name);
+		void setNick(const std::string name);
+		void setUsername(const std::string name);
+		void setRealname(const std::string name);
 		void appendToInput(const char *data, size_t len); 
 		bool extractLine(std::string &line);
 		void appendToOutput(const std::string &msg);
