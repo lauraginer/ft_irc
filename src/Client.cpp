@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 18:24:08 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/20 19:27:10 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/22 20:08:47 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,15 +56,15 @@ bool Client::getPassOk() const
 {
 	return(passOk);
 }
-std::string  Client::&getNick() const
+const std::string  &Client::getNick() const
 {
 	return(nick);
 }
-std::string  Client::&getUsername() const
+const std::string  &Client::getUsername() const
 {
 	return(username);
 }
-std::string  Client::&getRealname() const
+const std::string  &Client::getRealname() const
 {
 	return(realname);
 }

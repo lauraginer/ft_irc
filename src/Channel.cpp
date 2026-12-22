@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:46:07 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/20 20:44:45 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/22 20:07:18 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,27 +30,27 @@ Channel &Channel::operator=(const Channel &other)
 }
 Channel::~Channel(){}
 
-const std::string Channel::&getName() const
+const std::string &Channel::getName() const
 {
 	return(name);
 }
-const std::set<int> Channel::&getMembers() const
+const std::set<int> &Channel::getMembers() const
 {
 	return(members);
 }
-void Server::addMember(int fd)
+void Channel::addMember(int fd)
 {
 	members.insert(fd);
 }
-void Server::removeMember(int fd)
+void Channel::removeMember(int fd)
 {
 	members.erase(fd);
 }
-bool Server::isMember(int fd) const
+bool Channel::isMember(int fd) const
 {
-	return(members.count(fd) > 0);
+	return(members.count(fd) > 0); //members.count(fd) devuelve 1 si fd está en el conjunto
 }
-void Server::addOperator(int fd)
+void Channel::addOperator(int fd)
 {
 	operators.insert(fd);
 }

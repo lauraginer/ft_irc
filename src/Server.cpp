@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:20:51 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/20 20:47:24 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/22 21:29:42 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -207,11 +207,13 @@ void Server::removeClient(size_t index)
 
 void Server::handleMessage(const Message &msg, Client &client)
 {	
-	if(!client.getRegistered() && msg.command != "PASS" && msg.command != "NICK" && msg.command != "USER") //puede salir error por el CAP LS O PING
+	if(!client.getRegistered() && msg.command != "PASS" && msg.command != "NICK" && msg.command != "USER" && msg.command != "CAP" && msg.command != "PING") 
 	{
 		sendRPL(client, "451", ":You have not registered");
     	return;
 	}
+	else if(msg.command == "CAP" || msg.command == "PING") //comandos del Hexchat que envia (ping es por seguridad)
+		return;
 	else if(msg.command == "PASS")
 		handlePass(msg, client);
 	else if(msg.command == "NICK")
