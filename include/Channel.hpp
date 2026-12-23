@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:45:38 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/22 20:06:17 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/23 19:40:42 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ class Channel{
 		void addMember(int fd);
 		void removeMember(int fd);
 		bool isMember(int fd) const;
-		//bool isOperator(int fd) const;
+		bool isOperator(int fd) const;
 		void addOperator(int fd);
 		const std::set<int> &getMembers() const;
 };

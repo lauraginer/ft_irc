@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:46:07 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/22 20:07:18 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/23 19:43:10 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,4 +53,8 @@ bool Channel::isMember(int fd) const
 void Channel::addOperator(int fd)
 {
 	operators.insert(fd);
+}
+bool Channel::isOperator(int fd) const
+{
+	return(fd == operators);
 }

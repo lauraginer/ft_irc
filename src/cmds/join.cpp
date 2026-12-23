@@ -6,23 +6,44 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 20:47:46 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/22 21:52:59 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/23 20:26:34 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Server.hpp"
 
-void Server::printMessage(Channel &channel, Client &client)
+void Server::namesList(Channel &channel, Client &client)
+{
+	const std::set<int> &members = channel.getMembers();
+	std::string names;
+	std::set<int>::const_iterator it = members.begin();
+	while(it != members.end())
+	{
+		std::map<int, Client>::const_iterator member = clients.find(*it); //contenido de it
+		if(member != clients.end())
+		{
+			if(!names.empty())
+				names += " ";
+			if(channel.isOperator(*it))
+				names += "@";
+			names += member->second.getNick();
+		}
+			it++;
+	}
+	sendRPL(client.getNick(), "353", "= " + channel.getName() + " :" + names);
+	sendRPL(client, "366", channel.getName() + " :End of /NAMES list");
+}
+
+void Server::printJoin(Channel &channel, Client &client)
 {
 	const std::set<int> &members = channel.getMembers(); //lista total
 	std::set<int>::const_iterator it = members.begin();
 	while(it != members.end())
 	{
 		sendTo(*it,":" + client.getNick() + " JOIN " + channel.getName() + "\r\n");
-		sendRPL(client.getNick(), "353", "= " + channel.getName() + " :" + members); //mejor una funcion que identifique con la flag del operador cual es y lo añada con el @
-		sendRPL(client, "366", channel.getName() + " :End of /NAMES list");
 		it++;
 	}
+	namesList(members, client);	
 }
 
 void Server::handleJoin(const Message &msg, Client &client)
