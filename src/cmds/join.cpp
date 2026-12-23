@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 20:47:46 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/23 20:26:34 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/23 21:28:14 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,18 +19,18 @@ void Server::namesList(Channel &channel, Client &client)
 	std::set<int>::const_iterator it = members.begin();
 	while(it != members.end())
 	{
-		std::map<int, Client>::const_iterator member = clients.find(*it); //contenido de it
+		std::map<int, Client>::const_iterator member = clients.find(*it); //contenido de it, es un poco fumada la verdad
 		if(member != clients.end())
 		{
 			if(!names.empty())
-				names += " ";
+				names = names + " ";
 			if(channel.isOperator(*it))
-				names += "@";
-			names += member->second.getNick();
+				names = names + "@";
+			names = names + member->second.getNick();
 		}
-			it++;
+		it++;
 	}
-	sendRPL(client.getNick(), "353", "= " + channel.getName() + " :" + names);
+	sendRPL(client, "353", "= " + channel.getName() + " :" + names);
 	sendRPL(client, "366", channel.getName() + " :End of /NAMES list");
 }
 
@@ -40,10 +40,10 @@ void Server::printJoin(Channel &channel, Client &client)
 	std::set<int>::const_iterator it = members.begin();
 	while(it != members.end())
 	{
-		sendTo(*it,":" + client.getNick() + " JOIN " + channel.getName() + "\r\n");
+		sendTo(*it,":" + client.getNick() + "!" + client.getUsername() + "@localhost JOIN " + channel.getName() + "\r\n"); //se añade el prefijo porque HexChat no funciona
 		it++;
 	}
-	namesList(members, client);	
+	namesList(channel, client);	
 }
 
 void Server::handleJoin(const Message &msg, Client &client)
@@ -73,7 +73,9 @@ void Server::handleJoin(const Message &msg, Client &client)
 		if(isNew)
 			channel.addOperator(client.getFd());
 	}
-	printMessage(channel, client);
+	printJoin(channel, client);
 }
 
 //Faltan bastantes mas parametros a codear, entre ellas los privilegios del canal, el baneo, si esta lleno, si la contraseña es incorrecta etc etc
+
+//Es necesario hacer MODE para los codigos 471 (canal lleno, +l), 473 (solo por invitación, +i), 475 (clave incorrecta, +k) y 331/332 con el topic
