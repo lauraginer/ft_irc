@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 18:47:46 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/26 21:53:18 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/26 23:42:52 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ void Server::handlePrivmsg(const Message &msg, Client &client)
 		}
 		printPrivmsg(channel, client, line);
 	}
-	else //si no hay canal (es otro cliente)
+	else //si no hay canal(es otro cliente)
 	{
 		std::map<int, Client>::iterator ct = clients.begin();
 		while(ct != clients.end())
@@ -73,3 +73,5 @@ void Server::handlePrivmsg(const Message &msg, Client &client)
 		sendTo(receptor.getFd(), line); //enviamos al receptor
 	}
 }
+
+//NO SE SI ES NORMAL ENVIARTE UN MENSAJE A TI MISMO
