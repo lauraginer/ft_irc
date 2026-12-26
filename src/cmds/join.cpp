@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 20:47:46 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/23 21:28:14 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/26 21:16:24 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ void Server::printJoin(Channel &channel, Client &client)
 	while(it != members.end())
 	{
 		sendTo(*it,":" + client.getNick() + "!" + client.getUsername() + "@localhost JOIN " + channel.getName() + "\r\n"); //se añade el prefijo porque HexChat no funciona
-		it++;
+		++it;
 	}
 	namesList(channel, client);	
 }
