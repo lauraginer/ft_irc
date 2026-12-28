@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:46:07 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/23 21:07:23 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/27 14:11:05 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ Channel::Channel(){}
 
 Channel::Channel(const std::string &nme): name(nme){}
 
-Channel::Channel(const Channel &other): name(other.name), members(other.members), operators(other.operators){}
+Channel::Channel(const Channel &other): name(other.name), members(other.members), operatorwho(other.operatorwho){}
 
 Channel &Channel::operator=(const Channel &other)
 {
@@ -24,7 +24,7 @@ Channel &Channel::operator=(const Channel &other)
 	{
 		name = other.name;
 		members = other.members;
-		operators = other.operators;
+		operatorwho = other.operatorwho;
 	}
 	return(*this);
 }
@@ -45,6 +45,7 @@ void Channel::addMember(int fd)
 void Channel::removeMember(int fd)
 {
 	members.erase(fd);
+	operatorwho.erase(fd); //si era operador, deja de serlo
 }
 bool Channel::isMember(int fd) const
 {
@@ -52,9 +53,14 @@ bool Channel::isMember(int fd) const
 }
 void Channel::addOperator(int fd)
 {
-	operators.insert(fd);
+	operatorwho.insert(fd);
 }
 bool Channel::isOperator(int fd) const
 {
-	return(operators.count(fd) > 0);
+	return(operatorwho.count(fd) > 0);
 }
+bool Channel::isEmpty() const
+{
+	return(members.empty());
+}
+

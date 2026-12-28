@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 18:47:46 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/26 23:42:52 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/28 19:13:04 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,8 @@ void Server::printPrivmsg(Channel &channel, Client &client, const std::string &l
 		if(*it != client.getFd()) //ponemos esto para saltar al emisor
 			sendTo(*it, line);
 		++it;
-	}	
+	}
+	return;
 }
 void Server::handlePrivmsg(const Message &msg, Client &client)
 {
@@ -73,5 +74,3 @@ void Server::handlePrivmsg(const Message &msg, Client &client)
 		sendTo(receptor.getFd(), line); //enviamos al receptor
 	}
 }
-
-//NO SE SI ES NORMAL ENVIARTE UN MENSAJE A TI MISMO

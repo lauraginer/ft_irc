@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:20:51 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/26 19:06:56 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/28 19:46:47 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -224,6 +224,10 @@ void Server::handleMessage(const Message &msg, Client &client)
 		handleJoin(msg, client);
 	else if(msg.command == "PRIVMSG")
 		handlePrivmsg(msg, client);
+	else if(msg.command == "PART")
+		handlePart(msg, client);
+	else if(msg.command == "QUIT")
+		
 	else
 	{
 		sendRPL(client, "421", msg.command + " :Unknown command");

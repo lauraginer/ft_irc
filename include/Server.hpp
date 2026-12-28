@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:20:59 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/26 21:53:27 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/28 19:50:19 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,10 @@ class Server{
 		void namesList(Channel &channel, Client &client);
 		void handlePrivmsg(const Message &msg, Client &client);
 		void printPrivmsg(Channel &channel, Client &client, const std::string &line);
-		
+		void handlePart(const Message &msg, Client &client);
+		void printPart(Channel &channel, const std::string &line);
+		void handleQuit(const Message &msg, Client &client);
+
 };
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:45:38 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/23 19:40:42 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/27 14:08:41 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ class Channel{
 	private:
 		std::string name;
 		std::set<int> members;
-		std::set<int> operators; //quien es operador (el primero en entrar)
+		std::set<int> operatorwho; //quien es operador (el primero en entrar)
 
 	public:
 		Channel();
@@ -32,6 +32,7 @@ class Channel{
 		const std::string &getName() const;
 		void addMember(int fd);
 		void removeMember(int fd);
+		bool isEmpty() const;
 		bool isMember(int fd) const;
 		bool isOperator(int fd) const;
 		void addOperator(int fd);
