@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 18:24:12 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/22 20:09:09 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/31 13:47:04 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@ class Client{
 		std::string realname;
 		bool passOk; //ha enviado el PASS bien
 		bool registered; //ha completado PASS NICK y USER
+		bool shouldDisconnect; // flag de QUIT para desconectar desde server
 		
 	public:
 		Client();
@@ -37,12 +38,14 @@ class Client{
 		int getFd() const;
 		bool getRegistered() const;
 		bool getPassOk() const;
+		bool getShoulDisconnect() const;
 		const std::string &getNick() const;
 		const std::string &getUsername() const;
 		const std::string &getRealname() const;
 		
 		void setPass(bool flag);
 		void setRegistered(bool flag);
+		void setShoulDisconnect(bool flag);
 		void setNick(const std::string name);
 		void setUsername(const std::string name);
 		void setRealname(const std::string name);

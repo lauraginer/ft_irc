@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:20:51 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/28 19:46:47 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/31 14:07:40 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -157,6 +157,11 @@ bool Server::readClient(size_t index)
 		if(msg.command.empty())
 			continue;
 		handleMessage(msg, client);
+		if(client.shouldDisconnect()) //flag de QUIT
+		{
+			removeClient(index)
+			return(true);
+		}
 	}
 	return(false);
 }
@@ -227,7 +232,7 @@ void Server::handleMessage(const Message &msg, Client &client)
 	else if(msg.command == "PART")
 		handlePart(msg, client);
 	else if(msg.command == "QUIT")
-		
+		handleQuit(client);
 	else
 	{
 		sendRPL(client, "421", msg.command + " :Unknown command");

@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 18:24:08 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/22 20:08:47 by lauragm          ###   ########.fr       */
+/*   Updated: 2026/12/31 13:48:12 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,10 @@ bool Client::getPassOk() const
 {
 	return(passOk);
 }
+bool getShoulDisconnect() const
+{
+	return(shouldDisconnect);
+}
 const std::string  &Client::getNick() const
 {
 	return(nick);
@@ -76,6 +80,11 @@ void Client::setPass(bool flag)
 void Client::setRegistered(bool flag)
 {
 	registered = flag;
+	return;
+}
+void setShoulDisconnect(bool flag)
+{
+	shouldDisconnect = flag;
 	return;
 }
 void Client::setNick(const std::string name)

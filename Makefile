@@ -6,7 +6,7 @@
 #    By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/02 20:36:28 by lauragm           #+#    #+#              #
-#    Updated: 2026/12/13 18:33:04 by lauragm          ###   ########.fr        #
+#    Updated: 2026/12/31 13:42:40 by lauragm          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -47,7 +47,7 @@ header:
 	@echo "\t ╚═╝        ╚═╝╚══════╝╚═╝╚═╝  ╚═╝ ╚═════╝  "
 	@echo "                                               "
 	@echo "$(BLUE)                 🚀 42 School Project 🚀 "
-	@echo "$(RED)                   juan-jof & lginer-m     "
+	@echo "$(RED)                   lginer-m & juan-jof     "
 	@echo "$(RESET)"
 	
 $(NAME): $(OBJS)
