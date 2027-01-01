@@ -6,15 +6,15 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 18:24:08 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/31 13:48:12 by lauragm          ###   ########.fr       */
+/*   Updated: 2027/01/01 17:45:38 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Client.hpp"
 
-Client::Client(): fd(-1), passOk(false), registered(false){}
+Client::Client(): fd(-1), passOk(false), registered(false), shouldDisconnect(false){}
 
-Client::Client(int fd): fd(fd),passOk(false), registered(false){}
+Client::Client(int fd): fd(fd),passOk(false), registered(false), shouldDisconnect(false){}
 
 Client::Client(const Client &other):
 	fd(other.fd),
@@ -24,7 +24,8 @@ Client::Client(const Client &other):
 	username(other.username),
 	realname(other.realname),
 	passOk(other.passOk),
-	registered(other.registered){}
+	registered(other.registered),
+	shouldDisconnect(other.shouldDisconnect){}
 
 Client &Client::operator=(const Client &other)
 {
@@ -38,6 +39,7 @@ Client &Client::operator=(const Client &other)
 		realname = other.realname;
 		passOk = other.passOk;
 		registered = other.registered;
+		shouldDisconnect = other.shouldDisconnect;
 	}
 	return(*this);
 }
@@ -56,7 +58,7 @@ bool Client::getPassOk() const
 {
 	return(passOk);
 }
-bool getShoulDisconnect() const
+bool Client::getShoulDisconnect() const
 {
 	return(shouldDisconnect);
 }
@@ -82,7 +84,7 @@ void Client::setRegistered(bool flag)
 	registered = flag;
 	return;
 }
-void setShoulDisconnect(bool flag)
+void Client::setShoulDisconnect(bool flag)
 {
 	shouldDisconnect = flag;
 	return;

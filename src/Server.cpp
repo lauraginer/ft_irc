@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:20:51 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/31 14:07:40 by lauragm          ###   ########.fr       */
+/*   Updated: 2027/01/01 19:04:17 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -157,9 +157,9 @@ bool Server::readClient(size_t index)
 		if(msg.command.empty())
 			continue;
 		handleMessage(msg, client);
-		if(client.shouldDisconnect()) //flag de QUIT
+		if(client.getShoulDisconnect()) //flag de QUIT
 		{
-			removeClient(index)
+			removeClient(index);
 			return(true);
 		}
 	}
@@ -204,6 +204,7 @@ bool Server::writeClient(size_t index)
 void Server::removeClient(size_t index)
 {
 	int fd = pollFds[index].fd;
+	removeFromChannels(clients[fd], "Connection closed"); //QUIT
 	std::cout << "Client fd " << fd << " disconnected" << std::endl;
 	close(fd);
 	clients.erase(fd); //sincronizamos el mapa también
@@ -212,7 +213,7 @@ void Server::removeClient(size_t index)
 
 void Server::handleMessage(const Message &msg, Client &client)
 {	
-	if(!client.getRegistered() && msg.command != "PASS" && msg.command != "NICK" && msg.command != "USER" && msg.command != "CAP" && msg.command != "PING") 
+	if(!client.getRegistered() && msg.command != "PASS" && msg.command != "NICK" && msg.command != "USER" && msg.command != "CAP" && msg.command != "PING" && msg.command != "QUIT") 
 	{
 		sendRPL(client, "451", ":You have not registered");
     	return;

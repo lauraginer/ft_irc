@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:20:59 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/31 14:12:22 by lauragm          ###   ########.fr       */
+/*   Updated: 2027/01/01 18:08:16 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ class Server{
 		void handlePart(const Message &msg, Client &client);
 		void printPart(Channel &channel, const std::string &line);
 		void handleQuit(Client &client);
-		void removeFromChannels(Client &client, const std::string reason);
+		void removeFromChannels(Client &client, const std::string &reason);
 
 
 };
