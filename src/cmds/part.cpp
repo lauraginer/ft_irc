@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 13:23:46 by lauragm           #+#    #+#             */
-/*   Updated: 2027/01/01 19:18:12 by lauragm          ###   ########.fr       */
+/*   Updated: 2027/01/01 20:41:43 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,6 @@ void Server::handlePart(const Message &msg, Client &client)
 	if(!reason.empty())
 		line = line + " :" + reason;
 	line = line + "\r\n";
-	
 	printPart(channel, line);
 	channel.removeMember(client.getFd());
 	if(channel.isEmpty())

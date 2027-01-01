@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:20:51 by lauragm           #+#    #+#             */
-/*   Updated: 2027/01/01 19:04:17 by lauragm          ###   ########.fr       */
+/*   Updated: 2027/01/01 19:57:17 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -234,6 +234,8 @@ void Server::handleMessage(const Message &msg, Client &client)
 		handlePart(msg, client);
 	else if(msg.command == "QUIT")
 		handleQuit(client);
+	else if(msg.command == "TOPIC")
+		handleTopic(msg, client);
 	else
 	{
 		sendRPL(client, "421", msg.command + " :Unknown command");

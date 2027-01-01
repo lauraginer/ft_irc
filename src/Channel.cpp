@@ -6,7 +6,7 @@
 /*   By: lauragm <lauragm@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:46:07 by lauragm           #+#    #+#             */
-/*   Updated: 2026/12/27 14:11:05 by lauragm          ###   ########.fr       */
+/*   Updated: 2027/01/01 20:29:10 by lauragm          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ Channel::Channel(){}
 
 Channel::Channel(const std::string &nme): name(nme){}
 
-Channel::Channel(const Channel &other): name(other.name), members(other.members), operatorwho(other.operatorwho){}
+Channel::Channel(const Channel &other): name(other.name), members(other.members), operatorwho(other.operatorwho), topic(other.topic){}
 
 Channel &Channel::operator=(const Channel &other)
 {
@@ -25,6 +25,7 @@ Channel &Channel::operator=(const Channel &other)
 		name = other.name;
 		members = other.members;
 		operatorwho = other.operatorwho;
+		topic = other.topic;
 	}
 	return(*this);
 }
@@ -33,6 +34,10 @@ Channel::~Channel(){}
 const std::string &Channel::getName() const
 {
 	return(name);
+}
+const std::string &Channel::getTopic() const
+{
+	return(topic);
 }
 const std::set<int> &Channel::getMembers() const
 {
@@ -63,4 +68,8 @@ bool Channel::isEmpty() const
 {
 	return(members.empty());
 }
-
+void Channel::setTopic(const std::string motive)
+{
+	topic = motive;
+	return;
+}
